@@ -13,4 +13,4 @@ Edited by: Saathvik Selvan, Pranav Muralikrishnan, and Wesley Zheng
 
 Credit: Some sections adapted from the textbook _Artificial Intelligence: A Modern Approach_.
 
-Last updated: November 2024
+Last updated: December 2026

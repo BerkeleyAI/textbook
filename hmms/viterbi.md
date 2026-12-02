@@ -6,7 +6,7 @@ layout: page
 header-includes:
     \pagenumbering{gobble}
 ---
-# 8.3 Viterbi Algorithm
+# 8.3 The Viterbi Algorithm
 
 In the Forward Algorithm, we used recursion to solve for $$P(X_N|e_{1:N})$$, the probability distribution over states the system could inhabit given the evidence variables observed so far. Another important question related to Hidden Markov Models is: *What is the most likely sequence of hidden states the system followed given the observed evidence variables so far?* In other words, we would like to solve for $$\arg\max_{x_{1:N}} P(x_{1:N}|e_{1:N}) = \arg\max_{x_{1:N}} P(x_{1:N},e_{1:N})$$. This trajectory can also be solved for using dynamic programming with the Viterbi algorithm
 <p>

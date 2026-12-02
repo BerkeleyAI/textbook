@@ -36,7 +36,7 @@ The above visualization shows the relaxed problem that the Manhattan distance he
 - *Frontier Representation* - Just like greedy search and UCS, A* search also uses a priority queue to represent its frontier. Again, the only difference is the method of priority selection. A* combines the total backward cost (sum of edge weights in the path to the state) used by UCS with the estimated forward cost (heuristic value) used by greedy search by adding these two values, effectively yielding an *estimated total cost* from start to goal. Given that we want to minimize the total cost from start to goal, this is an excellent choice.
 - *Completeness and Optimality* - A* search is both complete and optimal, given an appropriate heuristic (which we'll cover in a minute). It's a combination of the good from all the other search strategies we've covered so far, incorporating the generally high speed of greedy search with the optimality and completeness of UCS!
 
-## 1.4.4. Admissibility
+## 1.4.4 Admissibility
 
 Now that we've discussed heuristics and how they are applied in both greedy and A* search, let's spend some time discussing what constitutes a good heuristic. To do so, let's first reformulate the methods used for determining priority queue ordering in UCS, greedy search, and A* with the following definitions:
 
@@ -81,20 +81,26 @@ One problem we found above with tree search was that in some cases it could fail
 In the above example, it's clear that the optimal route is to follow $$S → A → C → G$$, yielding a total path cost of 1 + 1 + 3 = 5. The only other path to the goal, $$S → B → C → G$$ has a path cost of 1 + 2 + 3 = 6. However, because the heuristic value of node A is so much larger than the heuristic value of node $$B$$, node $$C$$ is first expanded along the second, suboptimal path as a child of node $$B$$. It's then placed into the "reached" set, and so A* graph search fails to reexpand it when it visits it as a child of $$A$$, so it never finds the optimal solution. Hence, to maintain optimality under A* graph search, we not only need to check whether A* has already visited a node, but also if it has found a cheaper path to it.
 
 ```
-function A*-GRAPH-SEARCH(problem, frontier) return a solution or failure
-    reached ← an empty dict mapping nodes to the cost to each one
-    frontier ← INSERT((MAKE-NODE(INITIAL-STATE[problem]),0), frontier)
+function A*-GRAPH-SEARCH(problem, h) return a solution or failure
+    reached ← an empty dict mapping states to the lowest g found so far
+    frontier ← an empty priority queue ordered by f(n) = g(n) + h(n)
+    start ← MAKE-NODE(INITIAL-STATE[problem])
+    start.g ← 0
+    frontier ← INSERT((start, h(start.STATE)), frontier)
     while not IS-EMPTY(frontier) do
-        node, node.CostToNode ← POP(frontier)
+        node ← POP(frontier)
         if problem.IS-GOAL(node.STATE) then return node
-        if node.STATE is not in reached or reached[node.STATE] > node.CostToNode then
-            reached[node.STATE] = node.CostToNode
+        if node.STATE is not in reached or reached[node.STATE] > node.g then
+            reached[node.STATE] ← node.g
             for each child-node in EXPAND(problem, node) do
-                frontier ← INSERT((child-node, child-node.COST + CostToNode), frontier)
+                child-node.g ← node.g + problem.ACTION-COST(node.STATE, child-node.ACTION, child-node.STATE)
+                frontier ← INSERT((child-node, child-node.g + h(child-node.STATE)), frontier)
     return failure
 ```
 
-Note that in implementation, it's critically important to store the reached set as a disjoint set and not a list. Storing it as a list requires costs $$O(n)$$ operations to check for membership, which eliminates the performance improvement graph search is intended to provide.
+Notice that each node stores its backward cost $$g(n)$$ separately from its priority $$f(n)$$. Because the priority includes the heuristic, it can't be reused as the cost of reaching the node; doing so would add the heuristic value of every ancestor into the path cost.
+
+Note that in implementation, it's critically important to store `reached` in a hash-based structure (a hash set, or a hash map as above) and not a list. Storing it as a list requires $$O(n)$$ operations to check for membership, which eliminates the performance improvement graph search is intended to provide.
 
 A couple of important highlights from the discussion above before we proceed: for heuristics that are admissible to be valid, it must by definition be the case that $$h(G) = 0$$ for any goal state $$G$$.
 

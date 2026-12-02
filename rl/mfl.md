@@ -1,5 +1,5 @@
 ---
-title: 5.3. Model-Free Learning
+title: 5.3 Model-Free Learning
 parent: 5. RL
 nav_order: 3
 layout: page

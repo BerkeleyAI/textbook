@@ -1,5 +1,5 @@
 ---
-title: "9.2 Naives Bayes"
+title: "9.2 Naive Bayes"
 parent: 9. ML
 nav_order: 2
 layout: page

@@ -1,5 +1,5 @@
 ---
-title: '6.2 Probability Inference'
+title: '6.2 Probabilistic Inference'
 parent: 6. Bayes Nets
 nav_order: 2
 layout: page
