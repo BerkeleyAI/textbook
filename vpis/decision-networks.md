@@ -33,7 +33,7 @@ Let's see how this actually looks by calculating the optimal action (should we *
 
 <img src="{{ site.baseurl }}/assets/images/dn-with-table.png" alt="Decision Network with Table" />
 
-Note that we have omitted the inference computation for the posterior probabilities $P(W \mid F = \text{bad})$, but we could compute these using any of the inference algorithms we discussed for Bayes Nets. Instead, here we simply assume the above table of posterior probabilities for $P(W \mid F = \text{bad})$ as given. Going through both our actions and computing expected utilities yields:
+Note that we have omitted the inference computation for the posterior probabilities $$P(W \mid F = \text{bad})$$, but we could compute these using any of the inference algorithms we discussed for Bayes Nets. Instead, here we simply assume the above table of posterior probabilities for $$P(W \mid F = \text{bad})$$ as given. Going through both our actions and computing expected utilities yields:
 
 $$\begin{aligned}
 EU(\text{leave} \mid \text{bad}) &= \sum_{w}P(w \mid \text{bad})U(\text{leave}, w) \\
